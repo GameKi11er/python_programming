@@ -46,23 +46,6 @@ def make_order(user_id: int, medicine_id: int, count: int):
     return False, "Лекарство не найдено"
 
 
-# ---------- DEMO без Telegram ----------
-def demo_mode():
-    print("=== DEMO-режим (без токена Telegram) ===")
-    print("Каталог:")
-    for m in MEDICINES:
-        print(f"  {m['id']}. {m['name']} [{m['category']}] — {m['price']} руб., ост. {m['qty']}")
-    print("\nПоиск «пара»:")
-    for m in search("пара"):
-        print(f"  {m['name']}")
-    print("\nФильтр «обезболивающие»:")
-    for m in filter_category("обезболивающие"):
-        print(f"  {m['name']}")
-    ok, msg = make_order(1, 1, 2)
-    print(f"\nЗаказ: {msg}")
-    print("Готово. Для реального бота задайте BOT_TOKEN.")
-
-
 # ---------- telebot ----------
 def run_bot(token: str):
     bot = telebot.TeleBot(token)
@@ -146,11 +129,9 @@ def run_bot(token: str):
 
 def main():
     token = os.getenv("BOT_TOKEN", "").strip()
-    if not token:
-        demo_mode()
-        return
     run_bot(token)
 
 
 if __name__ == "__main__":
     main()
+
